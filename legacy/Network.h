@@ -388,7 +388,7 @@ public:
         std::ifstream lablesfile(LABLE_TEST, std::ios::binary);
         lablesfile.seekg(8);
 
-        std::ofstream log("log.txt");
+        // std::ofstream log("log.txt");
 
         int counter = 0;
         int correct = 0;
@@ -417,10 +417,10 @@ public:
                 img += '\n';
             }
 
-            std::cout << img;
-            std::cout << unsigned(*c) << '\n';
-            log << img;
-            log << unsigned(*c) << '\n';
+            // std::cout << img;
+            // std::cout << unsigned(*c) << '\n';
+            // log << img;
+            // log << unsigned(*c) << '\n';
 
             FeedInput(out);
             for (int i = 0; i < GetNumLayer() - 1; i++)
@@ -429,20 +429,20 @@ public:
             }
             for (int i = 0; i < layout.at(GetNumLayer()-1); i++)
             {
-                std::cout << "Probability " << i << ": ";
-                log << "Probability " << i << ": ";
+                // std::cout << "Probability " << i << ": ";
+                // log << "Probability " << i << ": ";
                 if (neurons.at(GetNumLayer() - 1).at(i) >= 0.1f)
                 {
-                    std::cout << neurons.at(GetNumLayer() - 1).at(i);
-                    log << neurons.at(GetNumLayer() - 1).at(i);
+                    // std::cout << neurons.at(GetNumLayer() - 1).at(i);
+                    // log << neurons.at(GetNumLayer() - 1).at(i);
                 }
                 else
                 {
-                    std::cout << '0';
-                    log << '0';
+                    // std::cout << '0';
+                    // log << '0';
                 }
-                std::cout << '\n';
-                log << '\n';
+                // std::cout << '\n';
+                // log << '\n';
             }
             if (ValidateOutput(unsigned(*c)))
                 correct++;
@@ -451,7 +451,7 @@ public:
         }
 
         std::cout << "guessed correctly: " << correct << '/' << counter << " (" << ((float)correct / counter) * 100 << "%)\n";
-        log << "guessed correctly: " << correct << '/' << counter << " (" << ((float)correct / counter) * 100 << "%)\n";
+        // log << "guessed correctly: " << correct << '/' << counter << " (" << ((float)correct / counter) * 100 << "%)\n";
     }
 
     void RunTraining(std::vector<std::pair<std::vector<float>, uint8_t>>& data, size_t mini_batch_size, float eta = 1.0f)

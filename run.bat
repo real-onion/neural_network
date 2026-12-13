@@ -4,6 +4,7 @@ setlocal
 cd /D "%~dp0"
 
 pushd .\build
+rem .\legacy.exe
 .\main.exe
 popd
 

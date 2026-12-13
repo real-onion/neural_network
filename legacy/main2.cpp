@@ -9,14 +9,14 @@ int main()
     //n.LoadNetwork();
     auto a = n.GetData(IMAGE_TRAIN, LABLE_TRAIN);
 
-    for (int i = 0; i < 30; i++)
+    for (int i = 0; i < 20; i++)
     {
         //n.RunTrainingOld(10, 3.0f); // 0.07s
-        n.RunTraining(a, 10, 3.0f);
-        std::cout << "Epoch #" << i+1 << ": ";
+        std::cout << "Epoch #" << i+1 << "\n";
+        n.RunTraining(a, 30, 1.0f);
         n.RunTest();
 
-        n.SaveNetwork();
+        // n.SaveNetwork();
     }
 
     return 0;

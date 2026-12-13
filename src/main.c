@@ -20,6 +20,18 @@ f32 SigmoidPrime(f32 x)
     return result;
 }
 
+f32 lReLU(f32 x)
+{
+    f32 result = x < 0 ? 0.01f * x : x;
+    return result;
+}
+
+f32 lReLUPrime(f32 x)
+{
+    f32 result = x < 0 ? 0.01f : 1;
+    return result;
+}
+
 typedef struct Network Network;
 struct Network
 {
@@ -32,8 +44,8 @@ struct Network
 
 static void CreateNetwork(MemoryArena *arena, Network *network)
 {
-    // u32 layers[] = {28 * 28, 16, 16, 10};
-    u32 layers[] = {28 * 28, 100, 10}; // 97.5+ accuracy
+    u32 layers[] = {28 * 28, 16, 16, 10};
+    // u32 layers[] = {28 * 28, 100, 10}; // 97.5+ accuracy
 
     u32 total_layers = ARRAY_LENGTH(layers);
     
@@ -362,11 +374,9 @@ static gradient Backprop(MemoryArena *arena, Network *network, f32 *desired)
 
             for (int l = 0; l < weights.count; l++)
             {
-                // tempW[k] = curr[k] * prev_neurons.data[l];
                 dW.data[w_counter++] = curr[k] * prev_neurons.data[l];
                 ASSERT(k < prev_neurons.count);
             }
-            // tempB[k] = curr[k];
             dB.data[b_counter++] = curr[k];
         }
     }
@@ -377,7 +387,7 @@ static gradient Backprop(MemoryArena *arena, Network *network, f32 *desired)
     return result;
 }
 
-static void ApplyChanges(Network *network, gradient grad, float eta)
+static void ApplyChanges(Network *network, gradient grad, f32 eta)
 {
     u32 last_layer_index = network->layer_count-1;
     u32 bias_counter = 0;
@@ -411,11 +421,11 @@ static void RunTraining(MemoryArena *arena, Network *network, get_data_result da
     {
         TempMemory temp1 = BeginTempMemory(arena);
         gradient accumulator = AllocateGradient(arena, network);
-        // u32 image_index = data_index;
 
         int m;
         for (m = 0; m < mini_batch_size; m++)
         {
+            // u32 image_index = data_index;
             u32 image_index = QuickRandomU32() % data.count;
             float desired[10] = {};
             desired[labels[image_index]] = 1.0f;
@@ -502,11 +512,11 @@ static void RunTest(Network *network, get_data_result data)
         {
             //printf("Probability %d: %f\n", i, output.data[i]);
         }
-        printf("Correct answer: %d\n", labels[image_index]);
+        // printf("Correct answer: %d\n", labels[image_index]);
         u32 answer = GetAnswer(network);
         if (answer != -1)
         {
-            printf("NN guessed: %d\n", answer);
+            // printf("NN guessed: %d\n", answer);
             if (answer == labels[image_index])
             {
                 correct++;
