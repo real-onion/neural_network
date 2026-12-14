@@ -1,6 +1,6 @@
 # About this project
-Neural network made from scratch without any libraries. Originally made in 2021 with C++ as a learning exercise, now rewritten in C to simplify the code (which also made it compile and run ~2x faster). 
-There is much to be improved, but the network does predict digits with over 95% accuracy by training on [MNIST database](https://en.wikipedia.org/wiki/MNIST_database).
+Neural network made without any libraries. Originally made in 2021 with C++ as a learning exercise, now rewritten in C to simplify the code (which also made it compile and run ~2x faster). 
+There is much that could be improved, but the network does predict digits with over 95% accuracy by training on [MNIST database](https://en.wikipedia.org/wiki/MNIST_database).
 
 To achieve the accuracy of ~97.5% the following configuration was used:
 - Layer layout: 784 - 100 - 10
